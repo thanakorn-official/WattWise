@@ -11,11 +11,11 @@ const QUICK=[100,200,300,500];
 // [ชื่อ, วัตต์, ชั่วโมงต่อวัน] ค่าประมาณ (แอร์กับตู้เย็นเป็นค่าเฉลี่ยเพราะเครื่องตัดต่อเอง)
 const APPS=[['แอร์',900,8],['พัดลม',50,8],['ตู้เย็น',50,24],['ทีวี',100,4],['หลอดไฟ LED',10,6],['เครื่องทำน้ำอุ่น',3500,0.5],['หม้อหุงข้าว',700,0.5],
   ['เครื่องซักผ้า',400,1],['คอมพิวเตอร์',150,6],['ไมโครเวฟ',1200,0.25],['เตารีด',1200,0.5],['อื่นๆ',100,1]];
-const TYPES=[['auto','อัตโนมัติ','ไม่เกิน 150 หน่วยคิดแบบ 1.1 เกินกว่านั้นคิดแบบ 1.2'],
-  ['1.1','ประเภท 1.1','ใช้ไฟไม่เกิน 150 หน่วยต่อเดือน (กฟภ. เรียก 1.1.1)'],['1.2','ประเภท 1.2','ใช้ไฟเกิน 150 หน่วยต่อเดือน (กฟภ. เรียก 1.1.2)']];
+const TYPES=[['1.2','ประเภท 1.2','บ้านที่ใช้ไฟเกิน 150 หน่วยต่อเดือน (กฟภ. เรียก 1.1.2)'],
+  ['1.1','ประเภท 1.1','บ้านที่ใช้ไฟไม่เกิน 150 หน่วยต่อเดือน (กฟภ. เรียก 1.1.1)']];
 
 /* ---------- ข้อมูลที่กรอก จำไว้ในเครื่อง ---------- */
-const S={tab:'units',units:'',prev:'',now:'',apps:[],type:'auto',ft:null};   // ft null = ค่าปัจจุบันใน calc.js
+const S={tab:'units',units:'',prev:'',now:'',apps:[],type:RATES.defaultType,ft:null};   // ft null = ค่าปัจจุบันใน calc.js
 try{
   const o=JSON.parse(localStorage.getItem(KEY))||{};
   if(['units','meter','apps'].includes(o.tab))S.tab=o.tab;
@@ -43,8 +43,7 @@ function render(){
   $('#merr').hidden=!(S.prev!==''&&S.now!==''&&+S.now<+S.prev);
   $('#quick').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===S.units));
   $('#r-body').hidden=!has; $('#r-empty').hidden=has; $('#r-empty').textContent=S.tab==='meter'&&!$('#merr').hidden?'แก้เลขมิเตอร์ให้ถูก แล้วค่าไฟจะขึ้นตรงนี้':EMPTY[S.tab];
-  const typeName=S.type==='auto'?'ประเภทอัตโนมัติ':'ประเภท '+S.type;
-  $('#r-set').textContent=`${typeName} · Ft ${ftNow().toFixed(4)}`;
+  $('#r-set').textContent=`ประเภท ${S.type} · Ft ${ftNow().toFixed(4)}`;
   $('#bar').hidden=!has||ticketSeen;
   clearTimeout(liveT);
   if(!has){$('#r-units').textContent='– หน่วย';$('#r-type').textContent='';$('#r-total').textContent='–';$('#r-total').className='fare-n';$('#live').textContent='';save();return;}
@@ -56,6 +55,9 @@ function render(){
   $('#r-total').className='fare-n'+(whole.length>5?' long':'');
   $('#r-avg').innerHTML=u?`เฉลี่ยหน่วยละ <b>${baht(b.total/u)}</b> บาท`:'ไม่ได้ใช้ไฟก็มีค่าบริการรายเดือน';
   $('#r-day').innerHTML=u?`ตกวันละ <b>${int(Math.round(b.total/30))}</b> บาท`:'';
+  // ใช้น้อยและคิดแบบ 1.2 อยู่: บอกยอดแบบ 1.1 ไว้ด้วย เผื่อบิลเป็นประเภทนั้น
+  const alt=S.type==='1.2'&&u<=RATES.smallLimit; $('#alt').hidden=!alt;
+  if(alt)$('#alt-t').textContent=`ถ้าบิลเขียนว่าประเภท 1.1 จะเป็น ${baht(bill(u,{type:'1.1',ft:ftNow()}).total)} บาท`;
   $('#strip').innerHTML=b.tiers.map(t=>`<li style="--c:${COLOR[t.rate]}"><i class="node"></i><span class="st"><b>หน่วยที่ ${int(t.from)}–${int(t.to)}</b><span class="lp">${int(t.units)} หน่วย × ${t.rate.toFixed(4)}</span></span><span class="sp">${baht(t.cost)}</span></li>`).join('')+
     `<li class="end" style="--c:${b.tiers.length?COLOR[b.tiers[b.tiers.length-1].rate]:'var(--ink)'}"><i class="node"></i><span class="st"><b>รวมค่าพลังงาน</b></span><span class="sp">${baht(b.energy)}</span></li>`;
   $('#lines').innerHTML=line('ค่าบริการรายเดือน','',baht(b.service))+line('ค่า Ft',`${int(u)} หน่วย × ${b.ft.toFixed(4)}`,baht(b.ftCost))+line('VAT 7%','',baht(b.vat))+line('รวมทั้งหมด','',baht(b.total),'tot');
@@ -102,6 +104,7 @@ $('#apps').addEventListener('change',e=>{const f=e.target.dataset.f;if(f)e.targe
 
 /* ---------- ตั้งค่า ---------- */
 const dlg=$('#dlg');
+$('#alt-b').addEventListener('click',()=>{S.type='1.1';render();$('#setbtn').focus({preventScroll:true});});
 $('#types').innerHTML=TYPES.map(([v,n,d])=>`<label class="opt"><b>${n}</b><small>${d}</small><input type="radio" name="type" value="${v}"></label>`).join('');
 $('#ftnote').textContent=`ค่าปัจจุบัน ${RATES.ft} ใช้${RATES.ftLabel} เปลี่ยนทุก 4 เดือน`;
 $('#setbtn').addEventListener('click',()=>{$('#types').querySelector(`[value="${S.type}"]`).checked=true;$('#ft').value=ftNow();dlg.showModal();});
