@@ -1,0 +1,142 @@
+/* หน้าคำนวณค่าไฟ สีและส่วนกลางอยู่ใน base.css; การ์ด ตั๋ว และเส้นทางถอดแบบจาก NextStation/app/css/app.css */
+body{min-height:100vh;background:var(--sunken);padding:0 12px calc(24px + var(--safe-b))}
+button{transition:transform .16s var(--ease),background-color .18s ease,border-color .18s ease}
+button:active{transform:scale(.985)}
+input[type=text]{min-width:0;-webkit-appearance:none;appearance:none}
+input::placeholder{color:var(--ink-2);opacity:.7}
+
+header{display:flex;align-items:center;gap:12px;max-width:960px;margin:0 auto;padding:calc(14px + var(--safe-t)) 8px 14px 4px}
+header img{border-radius:10px}
+h1{flex:1;margin:0;font:600 20px/1.2 var(--display)}
+h1 small{display:block;font:400 13.5px/1.4 var(--text);color:var(--ink-2)}
+main{display:grid;gap:12px;max-width:960px;margin:0 auto}
+.panel{min-width:0;padding:16px;background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
+.h{margin:20px 0 10px;font:600 16px/1.4 var(--display)}
+footer{max-width:960px;margin:16px auto 0!important;padding:0 6px}
+
+/* ---------- ช่องกรอก ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:4px;margin-bottom:16px;padding:4px;border-radius:14px;background:var(--sunken)}
+.tabs label{position:relative;cursor:pointer}
+.tabs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tabs span{display:grid;place-items:center;min-height:44px;padding:0 8px;border-radius:11px;color:var(--ink-2);font:600 15px/1.2 var(--display);white-space:nowrap}
+.tabs input:checked+span{background:var(--primary);color:var(--on-primary)}
+.tabs input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+
+.big{display:block;font:600 16px/1.4 var(--display)}
+.big-in{display:flex;align-items:baseline;gap:10px;margin-top:8px;padding:8px 16px;border:1.5px solid var(--rule);border-radius:16px;cursor:text}
+.big-in:focus-within{border-color:var(--ink)}
+.big-in input{flex:1;width:100%;padding:0;border:0;outline:0;background:none;font:600 48px/1.3 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big-in span{font:400 16px var(--text);color:var(--ink-2)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:12px;background:var(--surface);font-size:15px;font-weight:600}
+.quick button:hover{background:var(--press)}
+.quick button[aria-pressed=true]{border-color:var(--ink);background:var(--sunken)}
+.quick .i{width:16px;height:16px;color:var(--ink-2)}
+#add{margin-top:0}
+.note{margin-top:12px}
+
+.card{display:flex;overflow:hidden;border:1.5px solid var(--rule);border-radius:16px}
+.rows{position:relative;flex:1;min-width:0}
+.rows::before{content:"";position:absolute;left:20px;top:44px;bottom:44px;border-left:2px dotted var(--ink-2)}
+.row{display:flex;align-items:center;gap:12px;min-height:70px;padding:0 8px 0 14px;cursor:text}
+.row+.row{border-top:1px solid var(--rule)}
+.row:focus-within{background:var(--sunken)}
+.row .tx{flex:1;min-width:0;display:grid}
+.rl{font-size:13.5px;line-height:1.35;color:var(--ink-2)}
+.row input{width:100%;padding:0;border:0;outline:0;background:none;font:600 22px/1.4 var(--display);font-variant-numeric:tabular-nums}
+.row input::placeholder{font:400 17px var(--text)}
+.swap{flex:none;width:52px;border:0;border-left:1.5px solid var(--rule);background:none;display:grid;place-items:center}
+.swap:active{background:var(--press)}
+.swap:focus-visible{outline-offset:-4px}
+#merr{margin:12px 0 0;text-wrap:balance}
+
+.apps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.apps:empty{display:none}
+.apps:empty+.h{margin-top:0}
+.apps li{padding:6px 12px 12px;border:1.5px solid var(--rule);border-radius:16px}
+.ap-h{display:flex;align-items:center;gap:8px}
+.ap-h b{flex:1;min-width:0;font:600 16.5px/1.4 var(--display)}
+.ap-h output{font-size:14px;color:var(--ink-2);white-space:nowrap}
+.ap-h .x{margin-right:-8px}
+.ap-f{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+.f{min-width:0;font-size:13px;color:var(--ink-2)}
+.f>input,.step{display:flex;width:100%;height:44px;margin-top:2px;border:1.5px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);font:600 16px var(--display);text-align:center}
+.f>input:focus{outline:none;border-color:var(--ink)}
+.step{align-items:center}
+.step button{flex:1;height:100%;min-width:38px;border:0;background:none;font-size:20px;line-height:1}
+.step button:active{background:var(--press)}
+.step button:focus-visible{outline-offset:-3px}
+.step span{min-width:20px}
+
+/* ---------- ตั๋วค่าไฟ ---------- */
+.ticket{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--sunken);border-radius:18px;--w:clamp(168px,50vw,196px)}
+.ticket::before,.ticket::after{content:"";position:absolute;right:calc(var(--w) - 9px);width:18px;height:18px;border-radius:50%;background:var(--surface)}
+.ticket::before{top:-9px}
+.ticket::after{bottom:-9px}
+.tk-l{display:grid;align-content:center;gap:2px;min-width:0;padding:18px 8px 18px 18px}
+.tk-l b{font:600 22px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.tk-cap{font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.tk-fare{display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--w);padding:18px 8px;border-left:2px dashed var(--rule)}
+.fare-n{font:600 44px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fare-n small{font-size:.5em;letter-spacing:0}
+.fare-n.long{font-size:34px}
+.tk-unit{margin-top:6px;font-size:14.5px;color:var(--ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin:14px 2px 0;font-size:15px;color:var(--ink-2)}
+.facts b{color:var(--ink)}
+.empty{margin:0;text-wrap:balance;padding:22px 12px;text-align:center;color:var(--ink-2)}
+
+/* ขั้นราคา วาดแบบแผนที่เส้นทางเหนือประตูรถไฟ สีหนึ่งสีคือราคาหนึ่งขั้น */
+.strip{list-style:none;margin:0 0 14px;padding:0}
+.strip li{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:0 10px;padding-bottom:18px}
+.strip li::before{content:"";position:absolute;left:8px;top:12px;bottom:-12px;width:6px;background:var(--c)}
+.strip li:last-child{padding-bottom:0}
+.strip li:last-child::before{display:none}
+.node{position:relative;width:22px;height:22px;margin-top:2px;border:5px solid var(--c);border-radius:50%;background:var(--surface)}
+.end .node{background:var(--c)}
+.st b{display:block;font:600 16.5px/1.5 var(--display)}
+.st .lp{margin-top:3px;background:var(--c);color:#15213b}
+.sp{font:600 18px/1.5 var(--display);font-variant-numeric:tabular-nums}
+.box{border:1.5px solid var(--rule);border-radius:12px;overflow:hidden}
+.fr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;font-size:15px}
+.fr+.fr{border-top:1px solid var(--rule)}
+.fr small{display:block;font-size:13.5px;color:var(--ink-2)}
+.fr .num{white-space:nowrap;font:600 17px var(--display);font-variant-numeric:tabular-nums}
+.fr.tot{background:var(--sunken);font-weight:600}
+.info{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:4px 12px;border:1.5px solid var(--rule);border-radius:12px;font-size:14.5px}
+.info .link{min-height:44px}
+
+/* จอเล็ก: ยอดเงินลอยอยู่ล่างจอเมื่อตั๋วหลุดออกไปนอกจอ */
+#bar{position:fixed;z-index:10;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 20px calc(8px + var(--safe-b));border:0;border-radius:20px 20px 0 0;background:var(--surface);box-shadow:0 -2px 24px #15213b29;font:600 16px/1.3 var(--display);text-align:left}
+#bar span{flex:1}
+#bar b{font-size:22px;font-variant-numeric:tabular-nums}
+body:has(#bar:not([hidden])){padding-bottom:calc(84px + var(--safe-b))}
+
+/* ---------- ตั้งค่า ---------- */
+dialog{width:100%;max-width:min(560px,100%);max-height:92vh;margin:auto auto 0;padding:16px 18px calc(18px + var(--safe-b));border:0;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink)}
+dialog[open]{animation:rise .28s var(--ease) both}
+dialog::backdrop{background:#0a1020a6}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mh h2{margin:0;font:600 22px/1.3 var(--display)}
+dialog h3{margin:20px 0 8px;font:600 16px/1.4 var(--display)}
+dialog h3 small{display:block;font:400 13.5px/1.5 var(--text);color:var(--ink-2)}
+.opts{display:grid;gap:8px}
+.opt{position:relative;display:grid;align-content:center;min-height:58px;padding:9px 44px 9px 14px;border:1.5px solid var(--rule);border-radius:12px;cursor:pointer}
+.opt b{font:600 15.5px/1.3 var(--display)}
+.opt small{font-size:13px;line-height:1.4;color:var(--ink-2)}
+.opt input{position:absolute;top:50%;right:14px;width:20px;height:20px;margin:-10px 0 0;accent-color:var(--ink)}
+.opt:has(:checked){border-color:var(--ink);background:var(--sunken)}
+.ftrow{display:flex;gap:8px}
+#ft{flex:1;height:48px;padding:0 14px;border:1.5px solid var(--rule);border-radius:12px;background:var(--sunken);font:600 17px var(--display)}
+#ft:focus{outline:none;border-color:var(--ink)}
+.ftrow .btn{min-height:48px;white-space:nowrap}
+dialog .btn.primary{margin-top:20px}
+
+@media (min-width:800px){
+  body{padding-inline:24px}
+  header{padding-top:28px}
+  main{grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .panel{padding:20px}
+  #result{position:sticky;top:16px}
+  #bar{display:none}
+  dialog{margin:auto;border-radius:20px}
+}
